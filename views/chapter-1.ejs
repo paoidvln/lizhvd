@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chapter 1: When I First Saw You">
+  <title><%= title %> | Valentine Story Game</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/chapters.css">
+  
+  <!-- Preload fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body class="<%= pageClass %>">
+  
+  <!-- Chapter Header -->
+  <section class="section">
+    <div class="container">
+      <header class="chapter-header fade-in">
+        <span class="chapter-number">Chapter <%= chapterNumber %></span>
+        <h1 class="chapter-title"><%= chapterTitle %></h1>
+      </header>
+      
+      <!-- Love Letter -->
+      <article class="love-letter fade-in" style="transition-delay: 0.3s;">
+        <!-- Decorative hearts -->
+        <div class="letter-decoration top-left">♥</div>
+        <div class="letter-decoration top-right">♥</div>
+        <div class="letter-decoration bottom-left">♥</div>
+        <div class="letter-decoration bottom-right">♥</div>
+        
+        <!-- Letter greeting -->
+        <p class="letter-greeting"><%= letter.greeting %></p>
+        
+        <!-- Letter content -->
+        <div class="letter-content">
+          <% letter.content.forEach((paragraph, index) => { %>
+            <p class="fade-in" style="transition-delay: <%= 0.5 + (index * 0.2) %>s;">
+              <%= paragraph %>
+            </p>
+          <% }); %>
+        </div>
+        
+        <!-- Letter closing -->
+        <div class="letter-closing fade-in" style="transition-delay: <%= 0.5 + (letter.content.length * 0.2) %>s;">
+          <p class="closing-text"><%= letter.closing %></p>
+          <p class="signature"><%= letter.signature %></p>
+        </div>
+      </article>
+      
+      <!-- Continue Prompt -->
+      <div class="continue-prompt fade-in" style="transition-delay: <%= 1 + (letter.content.length * 0.2) %>s;">
+        <p>Continue the Journey</p>
+        <div class="continue-arrow">↓</div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Navigation -->
+  <nav class="nav-controls">
+    <a href="/" class="nav-btn">← Home</a>
+    <a href="/chapter-2" class="nav-btn">Next Chapter →</a>
+  </nav>
+  
+  <!-- Decorative floating hearts -->
+  <div class="heart-float">♥</div>
+  <div class="heart-float">♥</div>
+  <div class="heart-float">♥</div>
+  <div class="heart-float">♥</div>
+  
+  <!-- JavaScript -->
+  <script src="/js/main.js"></script>
+  
+</body>
+</html>

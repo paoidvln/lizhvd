@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chapter 2: Our Beautiful Moments">
+  <title><%= title %> | Valentine Story Game</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/chapters.css">
+  
+  <!-- Preload fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body class="<%= pageClass %>">
+  
+  <!-- Chapter Header -->
+  <section class="section">
+    <div class="container">
+      <header class="chapter-header fade-in">
+        <span class="chapter-number">Chapter <%= chapterNumber %></span>
+        <h1 class="chapter-title"><%= chapterTitle %></h1>
+      </header>
+      
+      <!-- Photo Gallery -->
+      <div class="photo-gallery">
+        <div class="gallery-grid">
+          <% memories.forEach((memory, index) => { %>
+            <div class="photo-card zoom-in" style="transition-delay: <%= index * 0.15 %>s;">
+              <div class="photo-placeholder">
+      <img src="/images/photo-<%= memory.id %>.jpg"
+          alt="<%= memory.caption %>" 
+          style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div class="photo-caption">
+                <h3><%= memory.caption %></h3>
+                <p><%= memory.description %></p>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+        
+      </div>
+      
+      <!-- Continue Prompt -->
+      <div class="continue-prompt fade-in" style="transition-delay: <%= (memories.length * 0.15) + 0.5 %>s;">
+        <p>More to Discover</p>
+        <div class="continue-arrow">↓</div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Navigation -->
+  <nav class="nav-controls">
+    <a href="/chapter-1" class="nav-btn">← Previous</a>
+    <a href="/" class="nav-btn">Home</a>
+    <a href="/chapter-3" class="nav-btn">Next Chapter →</a>
+  </nav>
+  
+  <!-- Decorative floating hearts -->
+  <div class="heart-float">♥</div>
+  <div class="heart-float">♥</div>
+  <div class="heart-float">♥</div>
+  <div class="heart-float">♥</div>
+  
+  <!-- JavaScript -->
+  <script src="/js/main.js"></script>
+  
+</body>
+</html>
